@@ -1,17 +1,14 @@
-  <footer class='container-fluid bg-dark fixed-bottom'>
-    <div class='row'>
-      <div class='col-md text-light text-center py-3 '>
-        <p class='text-center text-white'>Desarrollado Por JESUS ANGEL JAIME SANCHEZ y AMAGLIO CERVANTES </p>
+      </main>
+
+    <footer class="footer mt-auto py-3 bg-body-tertiary">
+      <div class="container">
+        <span class="text-body-secondary">
+          UAS | Facultad de Informática Mazatlán | Fundamentos de Desarrollo Web<br>
+          <small>Desarrollado por: Jesus Angel Jaime Sanchez | Jose Amaglio Cervantes
+        </span>
       </div>
-    <main></main>
-    <footer>
-      <!-- place footer here -->
     </footer>
-    <!-- Bootstrap JavaScript Bundle (includes Popper) -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    ></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

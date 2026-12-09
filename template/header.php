@@ -1,12 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="h-100">
   <head>
-    <title>CRUD php y mysql b5</title>
-    <!-- Required meta tags -->
+    <title>Inventario | CRUD PHP</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Bootstrap CSS v5.3.8 -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -15,14 +13,10 @@
     />
   </head>
 
-  <body>
+  <body class="d-flex flex-column h-100">
     <header>
       <div class="container-fluid bg-warning py-2">
-        <div class="row">
-          <div class="col-md">
-            <h3 class="text-center mb-0">CRUD PHP con BOOstrap 5</h3>
-          </div>
-        </div>
+        <h3 class="text-center mb-0">CRUD PHP con Bootstrap 5</h3>
       </div>
 
       <nav class="navbar navbar-expand-md navbar-dark bg-dark">
@@ -53,3 +47,5 @@
         </div>
       </nav>
     </header>
+
+    <main class="flex-shrink-0">
