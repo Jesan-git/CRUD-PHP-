@@ -110,23 +110,23 @@ $msg = $_GET['msg'] ?? '';
         <form class="p-3" method="POST" action="registrar.php">
           <div class="mb-3">
             <label class="form-label">Producto</label>
-            <input type="text" class="form-control" name="txtproducto" maxlength="100" required autofocus>
+            <input type="text" class="form-control" name="Producto" maxlength="100" required autofocus>
           </div>
           <div class="mb-3">
             <label class="form-label">Descripción</label>
-            <input type="text" class="form-control" name="txtdescripcion" maxlength="255" required>
+            <input type="text" class="form-control" name="Descripcion" maxlength="255" required>
           </div>
           <div class="mb-3">
             <label class="form-label">Precio de compra</label>
-            <input type="number" class="form-control" name="txtcompra" min="0.01" step="0.01" required>
+            <input type="number" class="form-control" name="PrecioCompra" min="0.01" step="0.01" required>
           </div>
           <div class="mb-3">
             <label class="form-label">Precio de venta</label>
-            <input type="number" class="form-control" name="txtventa" min="0.01" step="0.01" required>
+            <input type="number" class="form-control" name="PrecioVenta" min="0.01" step="0.01" required>
           </div>
           <div class="mb-3">
             <label class="form-label">Existencia</label>
-            <input type="number" class="form-control" name="txtexistencia" min="0" step="1" required>
+            <input type="number" class="form-control" name="Existencia" min="0" step="1" required>
           </div>
           <div class="d-grid">
             <input type="submit" class="btn btn-primary" value="Registrar producto">

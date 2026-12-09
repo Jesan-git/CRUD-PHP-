@@ -1,6 +1,5 @@
 <?php
 
-
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 function e(string $texto): string
@@ -9,8 +8,8 @@ function e(string $texto): string
 }
 
 $errores = [];
-$mensajeExito = 'listo papu';
-$mensajeError = 'no se pudo papu';
+$mensajeExito = 'BEBE SI LO LOGRAMOS';
+$mensajeError = 'NO PODEMOS,NO PODEMOS';
 
 $datos = [
     'Producto'     => '',
@@ -20,7 +19,8 @@ $datos = [
     'Existencia'   => '',
 ];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST')  
+    {
 
     foreach ($datos as $campo => $_) {
         $datos[$campo] = trim($_POST[$campo] ?? '');
@@ -96,10 +96,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $stmt->close();
             $conexion->close();
-        } catch (mysqli_sql_exception $e) {
+        } catch (Throwable $e) {
             error_log('Error al registrar producto: ' . $e->getMessage());
             $mensajeError = 'No se pudo registrar el producto. Intente de nuevo más tarde.';
         }
+    }
+
+    if (($_POST['origen'] ?? '') === 'index') {
+        $estado = (empty($errores) && $guardado) ? 'ok' : 'error';
+        header('Location: index.php?msg=' . $estado);
+        exit;
     }
 }
 ?>

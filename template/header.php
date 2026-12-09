@@ -16,13 +16,40 @@
   </head>
 
   <body>
-    <div class="container-fluid bg-warning">
-      <div class="row">
-        <div class="col-md">
-          <header>
-            <h3 class="text-center">CRUD PHP con BOOstrap 5</h3>
-            <!-- place navbar here -->
-          </header>
+    <header>
+      <div class="container-fluid bg-warning py-2">
+        <div class="row">
+          <div class="col-md">
+            <h3 class="text-center mb-0">CRUD PHP con BOOstrap 5</h3>
+          </div>
         </div>
       </div>
-    </div>
+
+      <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+        <div class="container">
+          <a class="navbar-brand" href="index.php">Inventario</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal"
+            aria-expanded="false"
+            aria-label="Alternar navegación"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav me-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="index.php">Consultar inventario</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="registrar.php">Registrar producto</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
