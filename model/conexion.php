@@ -1,7 +1,7 @@
 <?php
 $host       = "127.0.0.1";
 $usuario    = "jesan";
-$contrasena = "TuContraseña";
+$contrasena = 'Inv2026abc';
 $nombre_bd  = "inventario";
 $puerto     = 3306;
 
