@@ -10,7 +10,7 @@ function e(string $texto): string
 
 $errores = [];
 $mensajeExito = 'listo papu';
-$mensajeError = '';
+$mensajeError = 'no se pudo papu';
 
 $datos = [
     'producto'     => '',
@@ -22,12 +22,10 @@ $datos = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    // ---------- Recepción de datos (POST) ----------
     foreach ($datos as $campo => $_) {
         $datos[$campo] = trim($_POST[$campo] ?? '');
     }
 
-    // ---------- Validación en PHP ----------
     if ($datos['producto'] === '') {
         $errores[] = 'El nombre del producto es obligatorio.';
     } elseif (mb_strlen($datos['producto']) > 100) {
@@ -40,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errores[] = 'La descripción no puede exceder 255 caracteres.';
     }
 
-    // DECIMAL(10,2): hasta 8 enteros y 2 decimales, sin signo negativo
     $patronDecimal = '/^\d{1,8}(\.\d{1,2})?$/';
 
     $compraValida = preg_match($patronDecimal, $datos['precioCompra']) === 1;
@@ -66,7 +63,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errores[] = 'La existencia debe ser un número entero mayor o igual a cero.';
     }
 
-    // ---------- INSERT con consulta preparada ----------
     if (empty($errores)) {
         try {
             require_once __DIR__ . '/model/conexion.php';
@@ -117,7 +113,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="d-flex flex-column h-100">
 
-<!-- Navbar fija (plantilla Sticky Footer Navbar) -->
 <header>
     <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
         <div class="container-fluid">
@@ -137,7 +132,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </nav>
 </header>
 
-<!-- Contenido principal -->
 <main class="flex-shrink-0">
     <div class="container" style="margin-top: 70px;">
         <div class="row justify-content-center">
@@ -219,7 +213,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </main>
 
-<!-- Footer fijo al fondo (Sticky Footer) -->
 <footer class="footer mt-auto py-3 bg-body-tertiary">
     <div class="container">
         <span class="text-body-secondary">UAS | Facultad de Informática Mazatlán | Fundamentos de Desarrollo Web</span>
