@@ -40,7 +40,7 @@
                 <a class="nav-link" href="index.php">Consultar inventario</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="registrar.php">Registrar producto</a>
+                <a class="nav-link" href="index.php#agregar">Registrar producto</a>
               </li>
             </ul>
           </div>

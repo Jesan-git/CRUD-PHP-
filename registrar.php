@@ -17,10 +17,15 @@ if (
     $producto === '' || mb_strlen($producto) > 100 ||
     $descripcion === '' || mb_strlen($descripcion) > 255 ||
     $precioCompra === false || $precioCompra <= 0 ||
-    $precioVenta === false || $precioVenta < $precioCompra ||
+    $precioVenta === false ||
     $existencia === false || $existencia < 0
 ) {
     header('Location: index.php?msg=error');
+    exit;
+}
+
+if (round($precioVenta, 2) < round($precioCompra, 2)) {
+    header('Location: index.php?msg=precio');
     exit;
 }
 
