@@ -13,11 +13,11 @@ $mensajeExito = 'listo papu';
 $mensajeError = 'no se pudo papu';
 
 $datos = [
-    'producto'     => '',
-    'descripcion'  => '',
-    'precioCompra' => '',
-    'precioVenta'  => '',
-    'existencia'   => '',
+    'Producto'     => '',
+    'Descripcion'  => '',
+    'PrecioCompra' => '',
+    'PrecioVenta'  => '',
+    'Existencia'   => '',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -26,37 +26,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $datos[$campo] = trim($_POST[$campo] ?? '');
     }
 
-    if ($datos['producto'] === '') {
+    if ($datos['Producto'] === '') {
         $errores[] = 'El nombre del producto es obligatorio.';
-    } elseif (mb_strlen($datos['producto']) > 100) {
+    } elseif (mb_strlen($datos['Producto']) > 100) {
         $errores[] = 'El producto no puede exceder 100 caracteres.';
     }
 
-    if ($datos['descripcion'] === '') {
+    if ($datos['Descripcion'] === '') {
         $errores[] = 'La descripción es obligatoria.';
-    } elseif (mb_strlen($datos['descripcion']) > 255) {
+    } elseif (mb_strlen($datos['Descripcion']) > 255) {
         $errores[] = 'La descripción no puede exceder 255 caracteres.';
     }
 
     $patronDecimal = '/^\d{1,8}(\.\d{1,2})?$/';
 
-    $compraValida = preg_match($patronDecimal, $datos['precioCompra']) === 1;
+    $compraValida = preg_match($patronDecimal, $datos['PrecioCompra']) === 1;
     if (!$compraValida) {
         $errores[] = 'El precio de compra debe ser un número positivo válido (máximo 2 decimales).';
-    } elseif ((float)$datos['precioCompra'] <= 0) {
+    } elseif ((float)$datos['PrecioCompra'] <= 0) {
         $errores[] = 'El precio de compra debe ser mayor que cero.';
         $compraValida = false;
     }
 
-    $ventaValida = preg_match($patronDecimal, $datos['precioVenta']) === 1;
+    $ventaValida = preg_match($patronDecimal, $datos['PrecioVenta']) === 1;
     if (!$ventaValida) {
         $errores[] = 'El precio de venta debe ser un número positivo válido (máximo 2 decimales).';
     } elseif ($compraValida
-        && round((float)$datos['precioVenta'], 2) < round((float)$datos['precioCompra'], 2)) {
+        && round((float)$datos['PrecioVenta'], 2) < round((float)$datos['PrecioCompra'], 2)) {
         $errores[] = 'El precio de venta debe ser mayor o igual al precio de compra.';
     }
 
-    $existencia = filter_var($datos['existencia'], FILTER_VALIDATE_INT, [
+    $existencia = filter_var($datos['Existencia'], FILTER_VALIDATE_INT, [
         'options' => ['min_range' => 0],
     ]);
     if ($existencia === false) {
@@ -72,13 +72,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     VALUES (?, ?, ?, ?, ?)';
             $stmt = $conexion->prepare($sql);
 
-            $precioCompra = (float)$datos['precioCompra'];
-            $precioVenta  = (float)$datos['precioVenta'];
+            $precioCompra = (float)$datos['PrecioCompra'];
+            $precioVenta  = (float)$datos['PrecioVenta'];
 
             $stmt->bind_param(
                 'ssddi',
-                $datos['producto'],
-                $datos['descripcion'],
+                $datos['Producto'],
+                $datos['Descripcion'],
                 $precioCompra,
                 $precioVenta,
                 $existencia
@@ -166,13 +166,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="mb-3">
                         <label for="producto" class="form-label">Producto</label>
                         <input type="text" class="form-control" id="producto" name="producto"
-                               maxlength="100" required value="<?= e($datos['producto']) ?>">
+                               maxlength="100" required value="<?= e($datos['Producto']) ?>">
                     </div>
 
                     <div class="mb-3">
                         <label for="descripcion" class="form-label">Descripción</label>
                         <textarea class="form-control" id="descripcion" name="descripcion"
-                                  rows="3" maxlength="255" required><?= e($datos['descripcion']) ?></textarea>
+                                  rows="3" maxlength="255" required><?= e($datos['Descripcion']) ?></textarea>
                     </div>
 
                     <div class="row">
@@ -182,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <span class="input-group-text">$</span>
                                 <input type="number" class="form-control" id="precioCompra" name="precioCompra"
                                        step="0.01" min="0.01" max="99999999.99" required
-                                       value="<?= e($datos['precioCompra']) ?>">
+                                       value="<?= e($datos['PrecioCompra']) ?>">
                             </div>
                         </div>
                         <div class="col-sm-6 mb-3">
@@ -191,7 +191,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <span class="input-group-text">$</span>
                                 <input type="number" class="form-control" id="precioVenta" name="precioVenta"
                                        step="0.01" min="0.01" max="99999999.99" required
-                                       value="<?= e($datos['precioVenta']) ?>">
+                                       value="<?= e($datos['PrecioVenta']) ?>">
                             </div>
                         </div>
                     </div>
@@ -199,7 +199,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="mb-3">
                         <label for="existencia" class="form-label">Existencia</label>
                         <input type="number" class="form-control" id="existencia" name="existencia"
-                               step="1" min="0" required value="<?= e($datos['existencia']) ?>">
+                               step="1" min="0" required value="<?= e($datos['Existencia']) ?>">
                     </div>
 
                     <div class="d-grid gap-2 d-sm-flex justify-content-sm-end">
