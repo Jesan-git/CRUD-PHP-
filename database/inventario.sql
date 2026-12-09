@@ -1,0 +1,7 @@
+CREATE DATABASE inventario CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE USER 'Jesan'@'%' IDENTIFIED BY '709232';
+GRANT ALL PRIVILEGES ON inventario.* TO 'Jesan'@'%';
+FLUSH PRIVILEGES;
+EXIT;
+
+
