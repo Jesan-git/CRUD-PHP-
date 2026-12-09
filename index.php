@@ -1,10 +1,9 @@
 <?php include 'template/header.php' ?>
 
+
 <?php
-
-?>
-
-
+include_once "model/conexion.php";
+$resultado = $conexion->query("SELECT * FROM productos");?>
 
 <div class="container mt-5">
   <div class="row justify-content-center">
@@ -24,6 +23,15 @@
             </tr>
           </thead>
           <tbody>
+<?php while ($p = $resultado->fetch_assoc()) { ?>
+<tr>
+  <td><?php echo htmlspecialchars($p['IdProducto']); ?></td>
+  <td><?php echo htmlspecialchars($p['Producto']); ?></td>
+  <td>$<?php echo htmlspecialchars($p['PrecioVenta']); ?></td>
+  <td><?php echo htmlspecialchars($p['Existencia']); ?></td>
+</tr>
+<?php } ?>
+
             <tr>
               <td scope="row">1</td>
               <td>Mouse Inalambrico</td>
